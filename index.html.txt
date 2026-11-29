@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Eletricista | Técnico em Eletrotécnica em Brasília - DF</title>
+<meta name="description" content="Inácio de Souza Silva - Técnico em Eletrotécnica. Serviços elétricos residenciais, prediais e industriais em Brasília e região. Instalações, manutenção, laudos e projetos com CNPJ.">
+<script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+navy: {
+900: '#0B192C',
+800: '#1E3A8A',
+},
+amber: {
+500: '#F59E0B',
+}
+}
+}
+}
+}
+</script>
+<link href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css)" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<!-- Header -->
+<header class="bg-navy-900 text-white shadow-lg sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-amber-500 rounded-lg flex items-center justify-center text-navy-900 text-2xl font-bold">
+<i class="fa-solid fa-bolt"></i>
+</div>
+<div>
+<h1 class="text-2xl font-extrabold tracking-tight">DS ELETRICISTA</h1>
+<p class="text-amber-400 text-sm font-medium">Técnico em Eletrotécnica</p>
+</div>
+</div>
+<nav class="flex flex-wrap justify-center gap-6 text-sm font-semibold">
+<a href="#sobre" class="hover:text-amber-400 transition-colors">Sobre</a>
+<a href="#servicos" class="hover:text-amber-400 transition-colors">Serviços</a>
+<a href="#diferenciais" class="hover:text-amber-400 transition-colors">Diferenciais</a>
+<a href="#contato" class="hover:text-amber-400 transition-colors">Contato</a>
+</nav>
+<a href="[https://wa.me/5561995874041](https://wa.me/5561999999999)" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-full shadow-lg transition-transform transform hover:scale-105 flex items-center gap-2">
+<i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp Direct
+</a>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-navy-900 to-slate-900 text-white py-20 px-4">
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+<span class="bg-amber-500 text-navy-900 text-xs font-extra-bold px-3 py-1 rounded-full uppercase tracking-wider">Serviços Especializados</span>
+<h2 class="text-4xl md:text-5xl font-extrabold leading-tight">Excelência e Segurança em <span class="text-amber-400">Instalações Elétricas</span></h2>
+<p class="text-slate-300 text-lg">Atendimento profissional para residências, comércios e indústrias em Brasília. Diagnóstico preciso, execução impecável e conformidade com as normas técnicas.</p>
+<div class="flex flex-wrap gap-4 pt-4">
+<div class="bg-navy-800 p-4 rounded-xl border border-slate-700 flex items-center gap-3">
+<i class="fa-solid fa-certificate text-amber-400 text-2xl"></i>
+<div>
+<p class="font-bold">Técnico Habilitado</p>
+<p class="text-xs text-slate-400">Formação Técnica</p>
+</div>
+</div>
+<div class="bg-navy-800 p-4 rounded-xl border border-slate-700 flex items-center gap-3">
+<i class="fa-solid fa-briefcase text-amber-400 text-2xl"></i>
+<div>
+<p class="font-bold">Atendimento CNPJ</p>
+<p class="text-xs text-slate-400">Emissão de Nota Fiscal</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 shadow-2xl relative">
+<div class="absolute -top-4 -right-4 bg-amber-500 text-navy-900 font-bold p-3 rounded-xl shadow-lg">
+<i class="fa-solid fa-shield-halved"></i> Garantia Garantida
+</div>
+<h3 class="text-2xl font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-user-tie text-amber-400"></i> Inácio de Souza Silva</h3>
+<ul class="space-y-4 text-slate-300">
+<li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Projetos e Montagem de Painéis Elétricos</li>
+<li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Manutenção Preventiva e Corretiva</li>
+<li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Adequação às Normas Vigentes (NBR 5410)</li>
+<li class="flex items-center gap-3"><i class="fa-solid fa-check text-amber-400"></i> Localização e Reparo de Defeitos e Curtos</li>
+</ul>
+<div class="mt-8 pt-6 border-t border-slate-700 flex justify-between items-center">
+<span class="text-sm font-semibold text-slate-400">Segurança em primeiro lugar</span>
+<span class="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded">Disponível</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section id="servicos" class="py-20 max-w-7xl mx-auto px-4">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-extrabold text-navy-900 mb-4">Nossos Serviços</h2>
+<div class="w-20 h-1 bg-amber-500 mx-auto"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-white p-8 rounded-xl shadow-md border border-slate-200 hover:shadow-xl transition-shadow">
+<div class="w-14 h-14 bg-amber-500 text-navy-900 rounded-lg flex items-center justify-center text-2xl mb-6">
+<i class="fa-solid fa-house-chimney"></i>
+</div>
+<h3 class="text-xl font-bold mb-4">Elétrica Residencial</h3>
+<p class="text-slate-600 leading-relaxed">Instalação completa de tomadas, interruptores, iluminação, chuveiros, reforma de quadros de energia e aumento de carga com total segurança.</p>
+</div>
+<div class="bg-white p-8 rounded-xl shadow-md border border-slate-200 hover:shadow-xl transition-shadow">
+<div class="w-14 h-14 bg-amber-500 text-navy-900 rounded-lg flex items-center justify-center text-2xl mb-6">
+<i class="fa-solid fa-industry"></i>
+</div>
+<h3 class="text-xl font-bold mb-4">Elétrica Predial & Industrial</h3>
+<p class="text-slate-600 leading-relaxed">Manutenção de infraestrutura elétrica, sistemas de proteção contra descargas atmosféricas (SPDA), iluminação de emergência e comandos elétricos.</p>
+</div>
+<div class="bg-white p-8 rounded-xl shadow-md border border-slate-200 hover:shadow-xl transition-shadow">
+<div class="w-14 h-14 bg-amber-500 text-navy-900 rounded-lg flex items-center justify-center text-2xl mb-6">
+<i class="fa-solid fa-file-contract"></i>
+</div>
+<h3 class="text-xl font-bold mb-4">Laudos e Projetos</h3>
+<p class="text-slate-600 leading-relaxed">Emissão de laudos técnicos para regularização, inspeção termográfica, balanceamento de fases e projetos elétricos assinados.</p>
+</div>
+</div>
+</section>
+<!-- Diferenciais -->
+<section id="diferenciais" class="bg-slate-200 py-20 px-4">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-extrabold text-navy-900 mb-4">Por Que Me Escolher?</h2>
+<p class="text-slate-600">Unindo conhecimento técnico, formalização e respeito ao cliente.</p>
+</div>
+<div class="grid md:grid-cols-4 gap-6">
+<div class="text-center p-6">
+<i class="fa-solid fa-user-graduate text-4xl text-amber-500 mb-4"></i>
+<h4 class="font-bold mb-2">Formação Técnica</h4>
+<p class="text-sm text-slate-600">Profissional qualificado com domínio teórico e prático.</p>
+</div>
+<div class="text-center p-6">
+<i class="fa-solid fa-file-invoice text-4xl text-amber-500 mb-4"></i>
+<h4 class="font-bold mb-2">CNPJ Ativo</h4>
+<p class="text-sm text-slate-600">Segurança jurídica e facilidade para emissão de nota fiscal.</p>
+</div>
+<div class="text-center p-6">
+<i class="fa-solid fa-clock text-4xl text-amber-500 mb-4"></i>
+<h4 class="font-bold mb-2">Pontualidade</h4>
+<p class="text-sm text-slate-600">Respeito ao seu tempo com horários agendados.</p>
+</div>
+<div class="text-center p-6">
+<i class="fa-solid fa-tools text-4xl text-amber-500 mb-4"></i>
+<h4 class="font-bold mb-2">Ferramental Adequado</h4>
+<p class="text-sm text-slate-600">Uso de instrumentos de medição para diagnósticos precisos.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section id="contato" class="py-20 max-w-4xl mx-auto px-4">
+<div class="bg-navy-900 text-white rounded-3xl p-8 md:p-12 shadow-2xl text-center space-y-6">
+<h2 class="text-3xl font-extrabold">Precisa de um Eletricista de Confiança?</h2>
+<p class="text-slate-300 max-w-xl mx-auto">Entre em contato agora mesmo para solicitar um orçamento ou tirar suas dúvidas sobre o seu projeto elétrico.</p>
+<div class="text-2xl font-bold bg-navy-800 inline-block px-8 py-4 rounded-xl border border-slate-700">
+<i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> (61) 99999-9999
+</div>
+<div>
+<a href="[https://wa.me/5561995874041](https://wa.me/5561999999999)" target="_blank" class="inline-block bg-amber-500 hover:bg-amber-600 text-navy-900 font-extrabold px-10 py-4 rounded-full text-lg shadow-lg transition-transform transform hover:scale-105">
+Falar no WhatsApp Agora
+</a>
+</div>
+<p class="text-xs text-slate-400 pt-4 border-t border-slate-800">Atendimento em Brasília e Regiões Administrativas • DS Eletricista</p>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm border-t border-slate-800">
+<p>© 2026 DS Eletricista - Inácio de Souza Silva. Todos os direitos reservados.</p>
+</footer>
+</body>
+</html>
