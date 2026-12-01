@@ -7,7 +7,7 @@
   <title>DS Eletricista | Serviços Elétricos em Brasília-DF</title>
   <meta
     name="description"
-    content="DS Eletricista em Brasília-DF: serviços elétricos prediais, residenciais e industriais com Técnico em Eletrotécnica, NR-10, NR-35, padrão NBR 5410 e mais de 10 anos de experiência."
+    content="DS Eletricista em Brasília-DF: serviços elétricos prediais, residenciais e industriais, revisões elétricas e laudos técnicos com Técnico em Eletrotécnica, NR-10, NR-35, padrão NBR 5410 e mais de 10 anos de experiência."
   />
 
   <style>
@@ -559,6 +559,37 @@
       color: #ffffff;
     }
 
+    /* Balão de saudação em português acima do botão do chat */
+    .chat-saudacao-balao {
+      position: fixed;
+      right: 22px;
+      bottom: 86px;
+      max-width: 260px;
+      background-color: var(--navy-900);
+      color: #ffffff;
+      border: 1px solid var(--amber-500);
+      border-radius: 12px;
+      padding: 10px 32px 10px 14px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      z-index: 999999;
+      display: none;
+    }
+
+    .chat-saudacao-fechar {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--amber-400);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
     @media (max-width: 860px) {
       .hero-grid {
         grid-template-columns: 1fr;
@@ -582,6 +613,13 @@
       .btn-primary,
       .btn-secondary {
         width: 100%;
+      }
+
+      .chat-saudacao-balao {
+        right: 16px;
+        bottom: 82px;
+        max-width: 220px;
+        font-size: 0.84rem;
       }
     }
   </style>
@@ -628,7 +666,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          Serviços elétricos prediais, residenciais e industriais executados com rigor técnico, organização e conformidade normativa. Atuação 100% dedicada à área elétrica.
+          Serviços elétricos prediais, residenciais e industriais, revisões elétricas e laudos técnicos executados com rigor técnico, organização e conformidade normativa. Atuação 100% dedicada à área elétrica.
         </p>
 
         <div class="hero-highlights">
@@ -716,9 +754,9 @@
 
           <article class="service-card">
             <div class="service-icon" aria-hidden="true">05</div>
-            <h3>Diagnóstico de Falhas Elétricas</h3>
+            <h3>Revisões Elétricas e Laudos Técnicos</h3>
             <p>
-              Investigação técnica de curto-circuito, desarme constante de disjuntores, fuga de corrente, queda de tensão e sobrecarga nos circuitos.
+              Inspeção detalhada de instalações, diagnóstico de curto-circuito, desarme de disjuntores, fuga de corrente e emissão de laudos técnicos elétricos.
             </p>
           </article>
 
@@ -752,7 +790,7 @@
           <article class="qual-card">
             <span class="qual-tag">Formação Técnica</span>
             <h3>Técnico em Eletrotécnica</h3>
-            <p>Conhecimento técnico em geração, distribuição, medição, proteção e análise de sistemas elétricos.</p>
+            <p>Conhecimento técnico em geração, distribuição, medição, proteção, revisão elétrica e análise de sistemas elétricos.</p>
           </article>
 
           <article class="qual-card">
@@ -859,13 +897,13 @@
             </div>
 
             <div class="legal-item">
-              <span>Razão Social</span>
-              <strong id="legal-company-name">DS Eletricista — Serviços Elétricos</strong>
+              <span>Responsável Técnico</span>
+              <strong id="legal-responsible-name">Inácio de Souza Silva — Técnico e Eletricista</strong>
             </div>
 
             <div class="legal-item">
               <span>CNPJ / MEI</span>
-              <strong id="legal-cnpj-value">A informar / Em emissão (preencher CNPJ)</strong>
+              <strong id="legal-cnpj-value">CNPJ Ativo (MEI)</strong>
             </div>
 
             <div class="legal-item">
@@ -875,7 +913,7 @@
           </div>
 
           <p class="legal-note">
-            * Caso queira exibir seu número oficial de CNPJ/MEI e razão social exata na página, basta editar os campos correspondentes no código HTML (ou me informar aqui para eu atualizar).
+            * Para exibir o número exato do seu CNPJ na tela, basta substituir "CNPJ Ativo (MEI)" no código HTML pelo seu número.
           </p>
         </div>
       </div>
@@ -887,7 +925,7 @@
         <div class="final-cta">
           <h2>Precisa de Atendimento Elétrico em Brasília-DF?</h2>
           <p>
-            Fale diretamente pelo WhatsApp para tirar dúvidas, agendar avaliação técnica ou solicitar seu orçamento de serviços elétricos.
+            Fale diretamente pelo WhatsApp para tirar dúvidas, agendar revisão elétrica ou solicitar seu orçamento e laudo técnico.
           </p>
           <a
             id="whatsapp-final"
@@ -915,7 +953,13 @@
     </div>
   </footer>
 
-  <!-- Script puro para centralizar dados de contato e facilitar manutenção -->
+  <!-- Balão de saudação dinâmica em português -->
+  <div id="chat-saudacao-balao" class="chat-saudacao-balao" role="status" aria-live="polite">
+    <button type="button" id="chat-saudacao-fechar" class="chat-saudacao-fechar" aria-label="Fechar aviso">×</button>
+    <span id="chat-saudacao-texto"></span>
+  </div>
+
+  <!-- Script puro para centralizar dados de contato e saudação por horário -->
   <script>
     (function () {
       try {
@@ -940,6 +984,31 @@
           finalBtn.href = waUrl;
           finalBtn.textContent = `Chamar no WhatsApp: ${SITE_CONFIG.whatsappFormatted}`;
         }
+
+        function obterSaudacaoPorHora() {
+          const hora = new Date().getHours();
+          if (hora >= 5 && hora < 12) return "Bom dia";
+          if (hora >= 12 && hora < 18) return "Boa tarde";
+          return "Boa noite";
+        }
+
+        window.SAUDACAO_ATUAL = obterSaudacaoPorHora();
+        window.MENSAGEM_BOAS_VINDAS_PT = `${window.SAUDACAO_ATUAL}! Como posso ajudar com seu serviço elétrico hoje?`;
+
+        const balao = document.getElementById("chat-saudacao-balao");
+        const textoBalao = document.getElementById("chat-saudacao-texto");
+        const fecharBalao = document.getElementById("chat-saudacao-fechar");
+
+        if (balao && textoBalao) {
+          textoBalao.textContent = window.MENSAGEM_BOAS_VINDAS_PT;
+          balao.style.display = "block";
+        }
+
+        if (fecharBalao && balao) {
+          fecharBalao.addEventListener("click", function () {
+            balao.style.display = "none";
+          });
+        }
       } catch (error) {
         console.error("Erro ao aplicar configuração de contato:", error);
       }
@@ -949,6 +1018,19 @@
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">
     var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    Tawk_API.onLoad = function () {
+      if (typeof Tawk_API.setAttributes === "function") {
+        Tawk_API.setAttributes({
+          "saudacao": window.SAUDACAO_ATUAL || "Olá",
+          "idioma": "portugues-br",
+          "servico": "eletrica"
+        }, function (error) {});
+      }
+    };
+    Tawk_API.onChatMaximized = function () {
+      var balao = document.getElementById("chat-saudacao-balao");
+      if (balao) balao.style.display = "none";
+    };
     (function () {
       var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
       s1.async = true;
