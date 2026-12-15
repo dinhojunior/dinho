@@ -1133,7 +1133,8 @@ Limpo e educado."
         const SITE_CONFIG = {
           whatsappDigits: "5561995874041",
           whatsappFormatted: "(61) 99587-4041",
-          defaultMessage: "Olá, gostaria de solicitar um orçamento de serviços elétricos em Brasília-DF."
+          defaultMessage: "Olá, gostaria de solicitar um orçamento de serviços elétricos em Brasília-DF.",
+          reviewsApiUrl: "https://script.google.com/macros/s/AKfycby-SKlpTHKDAMIRiOc9IIX0c-8w324nmXK8HvXJHHdJvh2nvdgD4ytc5H-945sHzgD3/exec"
         };
 
         const encodedMsg = encodeURIComponent(SITE_CONFIG.defaultMessage);
@@ -1177,7 +1178,7 @@ Limpo e educado."
           });
         }
 
-        // Avaliação direta na página (salva localmente no navegador do usuário)
+        // Avaliação direta na página (salva na planilha via Apps Script + cache local)
         const STORAGE_KEY = "ds_eletricista_avaliacoes_v1";
         const listaAvaliacoes = document.getElementById("lista-avaliacoes");
         const formAvaliacao = document.getElementById("form-avaliacao-site");
@@ -1205,6 +1206,7 @@ Limpo e educado."
 
           const article = document.createElement("article");
           article.className = "review-card";
+          article.setAttribute("data-api-review", "true");
 
           const topDiv = document.createElement("div");
           const starsDiv = document.createElement("div");
@@ -1237,24 +1239,53 @@ Limpo e educado."
           return article;
         }
 
+        function renderizarAvaliacoesDinamicas(itens) {
+          if (!listaAvaliacoes || !Array.isArray(itens)) return;
+          listaAvaliacoes.querySelectorAll('[data-api-review="true"]').forEach(function (el) {
+            el.remove();
+          });
+          itens.forEach(function (item) {
+            if (item && item.nome && item.comentario) {
+              listaAvaliacoes.appendChild(criarCardAvaliacao(item));
+            }
+          });
+        }
+
         function carregarAvaliacoesSalvas() {
           if (!listaAvaliacoes) return;
           try {
             const salvas = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
             if (Array.isArray(salvas)) {
-              salvas.forEach((item) => {
-                listaAvaliacoes.appendChild(criarCardAvaliacao(item));
-              });
+              renderizarAvaliacoesDinamicas(salvas);
             }
           } catch (e) {
             console.error("Erro ao carregar avaliações salvas:", e);
           }
         }
 
+        async function buscarAvaliacoesDaPlanilha() {
+          if (!SITE_CONFIG.reviewsApiUrl || !listaAvaliacoes) return;
+          try {
+            const resposta = await fetch(SITE_CONFIG.reviewsApiUrl, {
+              method: "GET",
+              cache: "no-store"
+            });
+            if (!resposta.ok) return;
+            const dados = await resposta.json();
+            if (Array.isArray(dados)) {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+              renderizarAvaliacoesDinamicas(dados);
+            }
+          } catch (e) {
+            console.error("Erro ao buscar avaliações da planilha:", e);
+          }
+        }
+
         carregarAvaliacoesSalvas();
+        buscarAvaliacoesDaPlanilha();
 
         if (formAvaliacao && listaAvaliacoes) {
-          formAvaliacao.addEventListener("submit", function (e) {
+          formAvaliacao.addEventListener("submit", async function (e) {
             e.preventDefault();
             const nomeInput = document.getElementById("nome-avaliador");
             const localInput = document.getElementById("local-avaliador");
@@ -1283,11 +1314,25 @@ Limpo e educado."
               console.error("Erro ao salvar avaliação:", err);
             }
 
+            try {
+              await fetch(SITE_CONFIG.reviewsApiUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(novaAvaliacao)
+              });
+              if (feedbackEl) {
+                feedbackEl.textContent = "Obrigado! Sua avaliação foi publicada e enviada para a planilha.";
+              }
+            } catch (err) {
+              console.error("Erro ao enviar para a planilha:", err);
+              if (feedbackEl) {
+                feedbackEl.textContent = "Obrigado! Sua avaliação foi adicionada na página.";
+              }
+            }
+
             formAvaliacao.reset();
             atualizarEstrelas(5);
-            if (feedbackEl) {
-              feedbackEl.textContent = "Obrigado! Sua avaliação foi adicionada na página.";
-            }
           });
         }
       } catch (error) {
