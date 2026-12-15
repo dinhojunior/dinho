@@ -217,6 +217,8 @@
       border-radius: var(--radius-sm);
       box-shadow: 0 8px 20px rgba(234, 179, 8, 0.25);
       transition: transform 0.15s ease, background-color 0.2s ease;
+      border: none;
+      cursor: pointer;
     }
 
     .btn-primary:hover {
@@ -449,6 +451,7 @@
       color: var(--text-main);
       font-size: 0.96rem;
       font-style: italic;
+      white-space: pre-line;
     }
 
     .review-author {
@@ -465,6 +468,100 @@
     .review-author span {
       color: var(--text-subtle);
       font-size: 0.84rem;
+    }
+
+    /* Formulário de avaliação direta no site */
+    .review-form-box {
+      margin-top: 28px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--amber-500);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-form-box h3 {
+      color: var(--navy-900);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .review-form-box > p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .star-picker {
+      display: inline-flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.7rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #cbd5e1;
+      transition: transform 0.12s ease, color 0.15s ease;
+      padding: 2px;
+    }
+
+    .star-btn.active,
+    .star-btn:hover {
+      color: var(--amber-500);
+      transform: scale(1.08);
+    }
+
+    .review-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .review-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .review-field input,
+    .review-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+    }
+
+    .review-field input:focus,
+    .review-field textarea:focus {
+      outline: none;
+      border-color: var(--navy-900);
+      background-color: #ffffff;
+    }
+
+    .review-form-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .review-feedback {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-900);
     }
 
     /* Seção Informações Legais / CNPJ */
@@ -837,41 +934,37 @@
           </p>
         </div>
 
-     <div class="reviews-grid">
+        <div id="lista-avaliacoes" class="reviews-grid">
           <article class="review-card">
             <div>
-              <div class="stars" Júlia Santos="5 de 5 estrelas">★★★★★</div>
+              <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
               <p class="review-quote">
-                "Limpo e educado. Fez uma análise técnica. Estava pagando um absurdo. Depois dessa análise pude recorrer a neo energia e foi resolvido."
+                "Limpo e educado. Fez uma análise técnica. Estava pagando um absurdo. Depois dessa análise pude recorrer a neo energia e foi resolvido.
 
 caprichoso."
               </p>
             </div>
             <div class="review-author">
-              <strong>Júlia Santos.</
-strong>
- <span>Cliente Residencial • recanto das ema, Brasília-DF</span>
+              <strong>Júlia Santos.</strong>
+              <span>Cliente Residencial • recanto das ema, Brasília-DF</span>
             </div>
           </article>
 
-     <div class="reviews-grid">
           <article class="review-card">
             <div>
-              <div class="stars" gabyzinha="5 de 5 estrelas">★★★★★</div>
+              <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
               <p class="review-quote">
-                "Fez a instalação do chuveiro elétrico. Com fiação e disjuntor. Com a análise técnica e instalação do aterramento que não tinha. Um amor de pessoa. Gostei do valor também. Os eletricista de hoje cobra um absurdo. Além de técnico e eletricista. Podem confiar."
+                "Fez a instalação do chuveiro elétrico. Com fiação e disjuntor. Com a análise técnica e instalação do aterramento que não tinha. Um amor de pessoa. Gostei do valor também. Os eletricista de hoje cobra um absurdo. Além de técnico e eletricista. Podem confiar.
 
 Limpo e educado."
               </p>
             </div>
             <div class="review-author">
-              <strong>gabyy.</
-strong>
- <span>Cliente predial• Gama -DF</span>
+              <strong>gabyy.</strong>
+              <span>Cliente predial• Gama -DF</span>
             </div>
           </article>
 
-        <div class="reviews-grid">
           <article class="review-card">
             <div>
               <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
@@ -910,6 +1003,47 @@ strong>
               <span>Gestão Comercial / Industrial • Taguatinga / DF</span>
             </div>
           </article>
+        </div>
+
+        <!-- Formulário para avaliar diretamente no site -->
+        <div class="review-form-box" aria-labelledby="titulo-avaliar-site">
+          <h3 id="titulo-avaliar-site">Deixe sua avaliação aqui no site</h3>
+          <p>Já recebeu atendimento da DS Eletricista? Escolha as estrelas e escreva seu comentário abaixo.</p>
+
+          <form id="form-avaliacao-site">
+            <div>
+              <span style="display:block;font-size:0.85rem;font-weight:700;color:var(--navy-900);margin-bottom:6px;">Sua nota:</span>
+              <div class="star-picker" role="radiogroup" aria-label="Escolha de 1 a 5 estrelas">
+                <button type="button" class="star-btn active" data-nota="1" aria-label="1 estrela">★</button>
+                <button type="button" class="star-btn active" data-nota="2" aria-label="2 estrelas">★</button>
+                <button type="button" class="star-btn active" data-nota="3" aria-label="3 estrelas">★</button>
+                <button type="button" class="star-btn active" data-nota="4" aria-label="4 estrelas">★</button>
+                <button type="button" class="star-btn active" data-nota="5" aria-label="5 estrelas">★</button>
+              </div>
+            </div>
+
+            <div class="review-form-grid">
+              <div class="review-field">
+                <label for="nome-avaliador">Seu nome *</label>
+                <input type="text" id="nome-avaliador" name="nome" required placeholder="Ex.: Marcos Silva" />
+              </div>
+
+              <div class="review-field">
+                <label for="local-avaliador">Bairro / Cidade ou tipo de serviço</label>
+                <input type="text" id="local-avaliador" name="local" placeholder="Ex.: Sobradinho, DF" />
+              </div>
+            </div>
+
+            <div class="review-field">
+              <label for="comentario-avaliador">Seu comentário *</label>
+              <textarea id="comentario-avaliador" name="comentario" rows="3" required placeholder="Conte como foi o atendimento e o serviço elétrico..."></textarea>
+            </div>
+
+            <div class="review-form-actions">
+              <button type="submit" class="btn-primary">Publicar avaliação no site</button>
+              <span id="feedback-avaliacao" class="review-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -992,7 +1126,7 @@ strong>
     <span id="chat-saudacao-texto"></span>
   </div>
 
-  <!-- Script puro para centralizar dados de contato e saudação por horário -->
+  <!-- Script puro para centralizar dados de contato, saudação por horário e avaliações no site -->
   <script>
     (function () {
       try {
@@ -1040,6 +1174,120 @@ strong>
         if (fecharBalao && balao) {
           fecharBalao.addEventListener("click", function () {
             balao.style.display = "none";
+          });
+        }
+
+        // Avaliação direta na página (salva localmente no navegador do usuário)
+        const STORAGE_KEY = "ds_eletricista_avaliacoes_v1";
+        const listaAvaliacoes = document.getElementById("lista-avaliacoes");
+        const formAvaliacao = document.getElementById("form-avaliacao-site");
+        const starButtons = document.querySelectorAll(".star-btn");
+        const feedbackEl = document.getElementById("feedback-avaliacao");
+        let notaSelecionada = 5;
+
+        function atualizarEstrelas(nota) {
+          notaSelecionada = nota;
+          starButtons.forEach((btn) => {
+            const val = Number(btn.getAttribute("data-nota"));
+            btn.classList.toggle("active", val <= nota);
+          });
+        }
+
+        starButtons.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            atualizarEstrelas(Number(btn.getAttribute("data-nota")));
+          });
+        });
+
+        function criarCardAvaliacao(item) {
+          const nota = Math.max(1, Math.min(5, Number(item.nota) || 5));
+          const estrelasVisuais = "★".repeat(nota) + "☆".repeat(5 - nota);
+
+          const article = document.createElement("article");
+          article.className = "review-card";
+
+          const topDiv = document.createElement("div");
+          const starsDiv = document.createElement("div");
+          starsDiv.className = "stars";
+          starsDiv.setAttribute("aria-label", `${nota} de 5 estrelas`);
+          starsDiv.textContent = estrelasVisuais;
+
+          const quoteP = document.createElement("p");
+          quoteP.className = "review-quote";
+          quoteP.textContent = `"${item.comentario}"`;
+
+          topDiv.appendChild(starsDiv);
+          topDiv.appendChild(quoteP);
+
+          const authorDiv = document.createElement("div");
+          authorDiv.className = "review-author";
+
+          const strongNome = document.createElement("strong");
+          strongNome.textContent = item.nome;
+
+          const spanLocal = document.createElement("span");
+          spanLocal.textContent = item.local || "Cliente • Brasília-DF";
+
+          authorDiv.appendChild(strongNome);
+          authorDiv.appendChild(spanLocal);
+
+          article.appendChild(topDiv);
+          article.appendChild(authorDiv);
+
+          return article;
+        }
+
+        function carregarAvaliacoesSalvas() {
+          if (!listaAvaliacoes) return;
+          try {
+            const salvas = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            if (Array.isArray(salvas)) {
+              salvas.forEach((item) => {
+                listaAvaliacoes.appendChild(criarCardAvaliacao(item));
+              });
+            }
+          } catch (e) {
+            console.error("Erro ao carregar avaliações salvas:", e);
+          }
+        }
+
+        carregarAvaliacoesSalvas();
+
+        if (formAvaliacao && listaAvaliacoes) {
+          formAvaliacao.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const nomeInput = document.getElementById("nome-avaliador");
+            const localInput = document.getElementById("local-avaliador");
+            const comentarioInput = document.getElementById("comentario-avaliador");
+
+            const nome = (nomeInput ? nomeInput.value : "").trim();
+            const local = (localInput ? localInput.value : "").trim();
+            const comentario = (comentarioInput ? comentarioInput.value : "").trim();
+
+            if (!nome || !comentario) return;
+
+            const novaAvaliacao = {
+              nome,
+              local: local || "Cliente • Brasília-DF",
+              nota: notaSelecionada,
+              comentario
+            };
+
+            listaAvaliacoes.appendChild(criarCardAvaliacao(novaAvaliacao));
+
+            try {
+              const atuais = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+              atuais.push(novaAvaliacao);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(atuais));
+            } catch (err) {
+              console.error("Erro ao salvar avaliação:", err);
+            }
+
+            formAvaliacao.reset();
+            atualizarEstrelas(5);
+            if (feedbackEl) {
+              feedbackEl.textContent = "Obrigado! Sua avaliação foi adicionada na página.";
+            }
           });
         }
       } catch (error) {
